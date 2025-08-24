@@ -1,0 +1,72 @@
+
+# Solar Array IOC Database File  
+# 60x 410W Bifacial Solar Panels on Ground Mount
+
+record(ai, "$(P)SA:TOTAL_POWER") {
+    field(DESC, "Total Array Power Output")
+    field(EGU, "kW")
+    field(PREC, "1")
+    field(HIHI, "30")
+    field(HIGH, "25")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)SA_TOTAL_POWER")
+}
+
+record(ai, "$(P)SA:IRRADIANCE") {
+    field(DESC, "Solar Irradiance")
+    field(EGU, "W/m²")
+    field(PREC, "0")
+    field(HIHI, "1200")
+    field(HIGH, "1000")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)SA_IRRADIANCE")
+}
+
+record(ai, "$(P)SA:TEMP") {
+    field(DESC, "Panel Temperature")
+    field(EGU, "°C")
+    field(PREC, "1")
+    field(HIGH, "70")
+    field(HIHI, "80")
+    field(HSV, "MINOR")
+    field(HHSV, "MAJOR")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)SA_TEMP")
+}
+
+record(ai, "$(P)SA:MPPT1:VOLTAGE") {
+    field(DESC, "MPPT1 DC Voltage")
+    field(EGU, "V")
+    field(PREC, "1")
+    field(LOW, "300")
+    field(HIGH, "500")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)SA_MPPT1_VOLTAGE")
+}
+
+record(ai, "$(P)SA:MPPT1:CURRENT") {
+    field(DESC, "MPPT1 DC Current")
+    field(EGU, "A")
+    field(PREC, "1")
+    field(HIGH, "30")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)SA_MPPT1_CURRENT")
+}
+
+record(ai, "$(P)SA:EFFICIENCY") {
+    field(DESC, "Array Efficiency")
+    field(EGU, "%")
+    field(PREC, "1")
+    field(LOW, "15")
+    field(LOLO, "10")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)SA_EFFICIENCY")
+}
+
+record(ai, "$(P)SA:BIFACIAL_GAIN") {
+    field(DESC, "Bifacial Gain Percentage")
+    field(EGU, "%")
+    field(PREC, "1")
+    field(SCAN, "5 second")
+    field(INP, "@asyn($(PORT),0,1)SA_BIFACIAL_GAIN")
+}

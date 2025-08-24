@@ -1,0 +1,99 @@
+
+# Power Router IOC Database File
+# DG Matrix Power Router for DER VPP at 103 Beach Rd, Yorktown, VA
+
+record(ai, "$(P)PR:SOLAR:POWER") {
+    field(DESC, "Solar DC Input Power")
+    field(EGU, "kW")
+    field(PREC, "1")
+    field(HIHI, "30")
+    field(HIGH, "25")
+    field(LOW, "0")
+    field(LOLO, "0")
+    field(HHSV, "MAJOR")
+    field(HSV, "MINOR")
+    field(LSV, "NO_ALARM")
+    field(LLSV, "NO_ALARM")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)PR_SOLAR_POWER")
+}
+
+record(ai, "$(P)PR:GRID:POWER") {
+    field(DESC, "Grid AC Power Import/Export")
+    field(EGU, "kW")
+    field(PREC, "1")
+    field(HIHI, "50")
+    field(HIGH, "40")
+    field(LOW, "-40")
+    field(LOLO, "-50")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)PR_GRID_POWER")
+}
+
+record(ai, "$(P)PR:BATTERY:SOC") {
+    field(DESC, "Battery State of Charge")
+    field(EGU, "%")
+    field(PREC, "1")
+    field(HIHI, "100")
+    field(HIGH, "95")
+    field(LOW, "20")
+    field(LOLO, "10")
+    field(HHSV, "NO_ALARM")
+    field(HSV, "MINOR")
+    field(LSV, "MINOR")
+    field(LLSV, "MAJOR")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)PR_BATTERY_SOC")
+}
+
+record(ai, "$(P)PR:BATTERY:POWER") {
+    field(DESC, "Battery Charge/Discharge Power")
+    field(EGU, "kW")
+    field(PREC, "1")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)PR_BATTERY_POWER")
+}
+
+record(ai, "$(P)PR:LOAD:POWER") {
+    field(DESC, "Building Load Power")
+    field(EGU, "kW")
+    field(PREC, "1")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)PR_LOAD_POWER")
+}
+
+record(ai, "$(P)PR:EFFICIENCY") {
+    field(DESC, "Power Router Efficiency")
+    field(EGU, "%")
+    field(PREC, "1")
+    field(LOW, "90")
+    field(LOLO, "85")
+    field(LSV, "MINOR")
+    field(LLSV, "MAJOR")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)PR_EFFICIENCY")
+}
+
+record(mbbi, "$(P)PR:STATUS") {
+    field(DESC, "Operating Mode Status")
+    field(ZRVL, "0")
+    field(ONVL, "1")
+    field(TWVL, "2")
+    field(ZRST, "Grid-Tied")
+    field(ONST, "Islanded")
+    field(TWST, "Backup")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)PR_STATUS")
+}
+
+record(ai, "$(P)PR:TEMP") {
+    field(DESC, "Internal Temperature")
+    field(EGU, "°C")
+    field(PREC, "1")
+    field(HIGH, "60")
+    field(HIHI, "70")
+    field(HSV, "MINOR")
+    field(HHSV, "MAJOR")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)PR_TEMP")
+}

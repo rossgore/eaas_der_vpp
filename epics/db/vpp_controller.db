@@ -1,0 +1,67 @@
+
+# VPP Controller IOC Database File
+# Virtual Power Plant Control and Optimization
+
+record(ai, "$(P)VPP:PRICE_SIGNAL") {
+    field(DESC, "Real-time Energy Price")
+    field(EGU, "$/kWh")
+    field(PREC, "3")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)VPP_PRICE_SIGNAL")
+}
+
+record(ai, "$(P)VPP:DISPATCH_SIGNAL") {
+    field(DESC, "Grid Dispatch Command")
+    field(EGU, "kW")
+    field(PREC, "1")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)VPP_DISPATCH_SIGNAL")
+}
+
+record(ai, "$(P)VPP:FORECAST_LOAD") {
+    field(DESC, "Load Forecast")
+    field(EGU, "kW")
+    field(PREC, "1")
+    field(SCAN, "5 second")
+    field(INP, "@asyn($(PORT),0,1)VPP_FORECAST_LOAD")
+}
+
+record(ai, "$(P)VPP:FORECAST_SOLAR") {
+    field(DESC, "Solar Forecast")
+    field(EGU, "kW")
+    field(PREC, "1")
+    field(SCAN, "5 second")
+    field(INP, "@asyn($(PORT),0,1)VPP_FORECAST_SOLAR")
+}
+
+record(ai, "$(P)VPP:REVENUE") {
+    field(DESC, "Revenue Accumulator")
+    field(EGU, "$")
+    field(PREC, "2")
+    field(SCAN, "10 second")
+    field(INP, "@asyn($(PORT),0,1)VPP_REVENUE")
+}
+
+record(ai, "$(P)VPP:CARBON_OFFSET") {
+    field(DESC, "CO2 Offset")
+    field(EGU, "kg")
+    field(PREC, "1")
+    field(SCAN, "10 second")
+    field(INP, "@asyn($(PORT),0,1)VPP_CARBON_OFFSET")
+}
+
+record(bo, "$(P)VPP:GRID_SERVICES") {
+    field(DESC, "Grid Services Active")
+    field(ZNAM, "Disabled")
+    field(ONAM, "Enabled")
+    field(SCAN, "1 second")
+    field(OUT, "@asyn($(PORT),0,1)VPP_GRID_SERVICES")
+}
+
+record(bi, "$(P)VPP:DEMAND_RESPONSE") {
+    field(DESC, "Demand Response Mode")
+    field(ZNAM, "Normal")
+    field(ONAM, "DR Active")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)VPP_DEMAND_RESPONSE")
+}

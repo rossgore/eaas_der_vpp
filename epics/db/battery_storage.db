@@ -1,0 +1,80 @@
+
+# Battery Storage IOC Database File
+# 3x FranklinWH aPower X Units (40.8 kWh total)
+
+record(ai, "$(P)BS:SOC") {
+    field(DESC, "State of Charge")
+    field(EGU, "%")
+    field(PREC, "1")
+    field(HIHI, "100")
+    field(HIGH, "95")
+    field(LOW, "20")
+    field(LOLO, "10")
+    field(HHSV, "NO_ALARM")
+    field(HSV, "MINOR")
+    field(LSV, "MINOR")
+    field(LLSV, "MAJOR")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)BS_SOC")
+}
+
+record(ai, "$(P)BS:VOLTAGE") {
+    field(DESC, "Battery Voltage")
+    field(EGU, "V")
+    field(PREC, "1")
+    field(LOW, "45")
+    field(HIGH, "58")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)BS_VOLTAGE")
+}
+
+record(ai, "$(P)BS:CURRENT") {
+    field(DESC, "Battery Current")
+    field(EGU, "A")
+    field(PREC, "1")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)BS_CURRENT")
+}
+
+record(ai, "$(P)BS:POWER") {
+    field(DESC, "Charge/Discharge Power")
+    field(EGU, "kW")
+    field(PREC, "1")
+    field(HIHI, "20")
+    field(HIGH, "15")
+    field(LOW, "-15")
+    field(LOLO, "-20")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)BS_POWER")
+}
+
+record(ai, "$(P)BS:TEMP") {
+    field(DESC, "Battery Temperature")
+    field(EGU, "°C")
+    field(PREC, "1")
+    field(HIGH, "45")
+    field(HIHI, "50")
+    field(LOW, "5")
+    field(LOLO, "0")
+    field(SCAN, "1 second")
+    field(INP, "@asyn($(PORT),0,1)BS_TEMP")
+}
+
+record(ai, "$(P)BS:HEALTH") {
+    field(DESC, "Battery Health")
+    field(EGU, "%")
+    field(PREC, "1")
+    field(LOW, "80")
+    field(LOLO, "70")
+    field(LSV, "MINOR")
+    field(LLSV, "MAJOR")
+    field(SCAN, "10 second")
+    field(INP, "@asyn($(PORT),0,1)BS_HEALTH")
+}
+
+record(ai, "$(P)BS:CYCLES") {
+    field(DESC, "Charge Cycle Count")
+    field(PREC, "0")
+    field(SCAN, "10 second")
+    field(INP, "@asyn($(PORT),0,1)BS_CYCLES")
+}
